@@ -1,0 +1,36 @@
+@model AgriEnergyConnectPOE.Models.Product
+@{
+    ViewData["Title"] = "Delete Product";
+    ViewData["BodyClass"] = "auth-page";
+}
+
+<div class="auth-page">
+    <div class="max-w-3xl mx-auto pt-10 px-4">
+        <div class="bg-white shadow-xl rounded-xl p-8">
+            <h2 class="text-2xl font-bold text-red-600 mb-6 text-center">Confirm Deletion</h2>
+
+            <dl class="row mb-4">
+                <dt class="col-sm-3">Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Category</dt>
+                <dd class="col-sm-9">@Model.Category</dd>
+
+                <dt class="col-sm-3">Production Date</dt>
+                <dd class="col-sm-9">@Model.ProductionDate:yyyy-MM-dd</dd>
+
+                <dt class="col-sm-3">Farmer</dt>
+                <dd class="col-sm-9">@Model.Farmer?.FullName</dd>
+            </dl>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="ProductId" />
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+

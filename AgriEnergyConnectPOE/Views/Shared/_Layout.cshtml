@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - AgriEnergyConnectPOE</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AgriEnergyConnectPOE.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom-navbar.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true" />
+</head>
+<body class="@ViewData["BodyClass"]">
+
+    <nav id="navbar">
+        <ul class="navbar-items flexbox-col">
+            <li class="navbar-logo">
+                <div class="navbar-item-inner flexbox">
+                    <ion-icon name="sunny-outline" style="font-size:1.5rem;margin-right:0.5rem;color:white;"></ion-icon>
+                    <span class="link-text" style="color:white;font-weight:bold;">Agri Energy Connect</span>
+                </div>
+            </li>
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <li class="navbar-item flexbox-left">
+                    <a class="navbar-item-inner" asp-controller="Home" asp-action="Index">
+                        <div class="navbar-item-inner-icon-wrapper"><ion-icon name="home-outline"></ion-icon></div>
+                        <span class="link-text">Home</span>
+                    </a>
+                </li>
+                <li class="navbar-item flexbox-left">
+                    <a class="navbar-item-inner" asp-controller="Home" asp-action="Privacy">
+                        <div class="navbar-item-inner-icon-wrapper"><ion-icon name="lock-closed-outline"></ion-icon></div>
+                        <span class="link-text">Privacy</span>
+                    </a>
+                </li>
+                <li class="navbar-item flexbox-left">
+                    <a class="navbar-item-inner" asp-controller="Product" asp-action="Index">
+                        <div class="navbar-item-inner-icon-wrapper"><ion-icon name="pricetags-outline"></ion-icon></div>
+                        <span class="link-text">Products</span>
+                    </a>
+                </li>
+                @if (User.IsInRole("Employee"))
+                {
+                    <li class="navbar-item flexbox-left">
+                        <a class="navbar-item-inner" asp-controller="ManageUser" asp-action="Index">
+                            <div class="navbar-item-inner-icon-wrapper"><ion-icon name="people-outline"></ion-icon></div>
+                            <span class="link-text">Manage Users</span>
+                        </a>
+                    </li>
+                }
+            }
+            else
+            {
+                <li class="navbar-item flexbox-left">
+                    <a class="navbar-item-inner" asp-controller="Home" asp-action="Index">
+                        <div class="navbar-item-inner-icon-wrapper"><ion-icon name="home-outline"></ion-icon></div>
+                        <span class="link-text">Home</span>
+                    </a>
+                </li>
+                <li class="navbar-item flexbox-left">
+                    <a class="navbar-item-inner" asp-area="Identity" asp-page="/Account/Login">
+                        <div class="navbar-item-inner-icon-wrapper"><ion-icon name="log-in-outline"></ion-icon></div>
+                        <span class="link-text">Login</span>
+                    </a>
+                </li>
+                <li class="navbar-item flexbox-left">
+                    <a class="navbar-item-inner" asp-area="Identity" asp-page="/Account/Register">
+                        <div class="navbar-item-inner-icon-wrapper"><ion-icon name="person-add-outline"></ion-icon></div>
+                        <span class="link-text">Register</span>
+                    </a>
+                </li>
+            }
+
+            @* Push logout to bottom using margin-top auto *@
+            @if (User.Identity.IsAuthenticated)
+            {
+                <li class="navbar-item flexbox-left" style="margin-top:auto;">
+                    <form id="logoutForm" asp-area="Identity" asp-page="/Account/Logout" method="post" class="w-full">
+                        <button type="submit" class="navbar-item-inner w-full">
+                            <div class="navbar-item-inner-icon-wrapper"><ion-icon name="log-out-outline"></ion-icon></div>
+                            <span class="link-text">Logout</span>
+                        </button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </nav>
+
+    <div id="main-content">
+        <div class="container">
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

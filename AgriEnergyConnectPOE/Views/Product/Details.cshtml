@@ -1,0 +1,33 @@
+@model AgriEnergyConnectPOE.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+    ViewData["BodyClass"] = "auth-page";
+}
+
+<div class="auth-page">
+    <div class="max-w-3xl mx-auto pt-10 px-4">
+        <div class="bg-white shadow-xl rounded-xl p-8">
+            <h2 class="text-2xl font-bold text-[#034732] mb-6 text-center">Product Details</h2>
+
+            <dl class="row">
+                <dt class="col-sm-3">Name</dt>
+                <dd class="col-sm-9">@Model.Name</dd>
+
+                <dt class="col-sm-3">Category</dt>
+                <dd class="col-sm-9">@Model.Category</dd>
+
+                <dt class="col-sm-3">Production Date</dt>
+                <dd class="col-sm-9">@Model.ProductionDate:yyyy-MM-dd</dd>
+
+                <dt class="col-sm-3">Farmer</dt>
+                <dd class="col-sm-9">@Model.Farmer?.FullName</dd>
+            </dl>
+
+            <div class="mt-4 text-end">
+                <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">Edit</a>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </div>
+    </div>
+</div>
+

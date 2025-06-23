@@ -1,0 +1,82 @@
+@model AgriEnergyConnectPOE.Models.EditUserView
+
+@{
+    ViewData["Title"] = "Edit User";
+    ViewData["BodyClass"] = "auth-page";
+}
+
+<div class="auth-page">
+    <div class="w-full max-w-3xl mx-auto pt-10 px-4">
+        <div class="bg-white shadow-xl rounded-xl p-8">
+            <h2 class="text-3xl font-bold text-[#034732] mb-6 text-center">Edit User</h2>
+
+            <form asp-action="Edit" method="post" class="space-y-6">
+                <input type="hidden" asp-for="Id" />
+
+                <div>
+                    <label asp-for="Email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input asp-for="Email"
+                           class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#034732] focus:outline-none" />
+                    <span asp-validation-for="Email" class="text-red-600 text-sm"></span>
+                </div>
+
+                <div>
+                    <label asp-for="CurrentRole" class="block text-sm font-medium text-gray-700 mb-1">Role</label>
+                    <select asp-for="CurrentRole" asp-items="ViewBag.Roles"
+                            class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#034732] focus:outline-none"
+                            id="CurrentRole">
+                    </select>
+                </div>
+
+                <div id="farmerFields" style="display:@(Model.IsEmployee ? "none" : "block")">
+                    <h4 class="text-lg font-semibold text-[#034732] mb-2">Farmer Details</h4>
+
+                    <div>
+                        <label asp-for="FarmerName" class="block text-sm font-medium text-gray-700 mb-1">Farmer Name</label>
+                        <input asp-for="FarmerName"
+                               class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#034732] focus:outline-none" />
+                        <span asp-validation-for="FarmerName" class="text-red-600 text-sm"></span>
+                    </div>
+
+                    <div class="mt-3">
+                        <label asp-for="Location" class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                        <input asp-for="Location"
+                               class="w-full px-4 py-2 border border-gray-300 rounded focus:ring-2 focus:ring-[#034732] focus:outline-none" />
+                        <span asp-validation-for="Location" class="text-red-600 text-sm"></span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between mt-6">
+                    <button type="submit"
+                            class="bg-[#034732] text-white px-6 py-2 rounded hover:bg-[#022e22] transition">
+                        Save
+                    </button>
+                    <a asp-action="Index"
+                       class="bg-gray-400 text-white px-6 py-2 rounded hover:bg-gray-500 transition">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const roleDropdown = document.getElementById("CurrentRole");
+            const farmerSection = document.getElementById("farmerFields");
+
+            roleDropdown.addEventListener("change", function () {
+                if (roleDropdown.value === "Farmer") {
+                    farmerSection.style.display = "block";
+                } else {
+                    farmerSection.style.display = "none";
+                }
+            });
+        });
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}
+
+

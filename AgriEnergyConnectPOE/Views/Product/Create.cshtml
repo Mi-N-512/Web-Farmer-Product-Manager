@@ -1,0 +1,54 @@
+@model AgriEnergyConnectPOE.Models.Product
+
+@{
+    ViewData["Title"] = "Create Product";
+    ViewData["BodyClass"] = "auth-page";
+    var farmerName = (string)ViewData["FarmerName"];
+}
+
+<div class="auth-page">
+    <div class="max-w-2xl mx-auto pt-10 px-4">
+        <div class="bg-white shadow-xl rounded-xl p-8">
+            <h2 class="text-2xl font-bold text-[#034732] mb-6 text-center">Create Product</h2>
+
+            <form asp-action="Create" method="post" class="space-y-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input asp-for="FarmerId" type="hidden" />
+
+                <div>
+                    <label>Farmer</label>
+                    <input class="form-control" value="@farmerName" readonly />
+                </div>
+
+                <div>
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Category"></label>
+                    <input asp-for="Category" class="form-control" />
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+
+                <div>
+                    <label asp-for="ProductionDate"></label>
+                    <input asp-for="ProductionDate" type="date" class="form-control" />
+                    <span asp-validation-for="ProductionDate" class="text-danger"></span>
+                </div>
+
+                <div class="flex justify-between mt-4">
+                    <button type="submit" class="btn btn-success">Create</button>
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

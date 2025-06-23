@@ -1,0 +1,22 @@
+/* Only apply to login/register pages */
+html.auth-page,
+body.auth-page {
+    overflow: hidden;
+    height: 100vh;
+    background-color: #ffe3e0;
+    margin: 0;
+    padding: 0;
+}
+
+/* Ensure content starts right at the top */
+.auth-page {
+    padding-top: 0;
+}
+
+/* Form container top-aligned */
+.auth-form-wrapper {
+    max-width: 768px;
+    margin: 0 auto;
+    padding: 2rem 1rem 0 1rem;
+    box-sizing: border-box;
+}

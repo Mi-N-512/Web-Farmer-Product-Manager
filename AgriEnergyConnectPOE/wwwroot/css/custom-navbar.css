@@ -1,0 +1,153 @@
+:root {
+    --primary: 237, 94%, 81%;
+    --background: 266, 16%, 92%;
+    --background-secondary: 256, 12%, 12%;
+    --background-secondary-dark: 256, 10%, 10%;
+    --background-secondary-light: 257, 11%, 16%;
+    --text-primary: 0, 0%, 0%;
+    --black: 0, 0%, 0%;
+    --white: 0, 0%, 100%;
+    --quite-gray: 0, 0%, 50%;
+    --grooble: 10, 28%, 93%;
+    --heading-large: 5.6rem;
+    --heading-medium: 3.6rem;
+    --heading-small: 2.4rem;
+    --paragraph: 1.11rem;
+    --navbar-buttons: 2.4rem;
+    --transition-main: .175, .685, .32;
+    --font-main: "Poppins", sans-serif;
+}
+
+/* Global Reset */
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: var(--font-main);
+    color: hsl(var(--text-primary));
+    background-color: hsl(var(--background));
+}
+
+/* === NAVBAR === */
+#navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 5em;
+    height: 100vh;
+    background-color: hsl(var(--background-secondary));
+    transition: width 0.35s ease;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+    #navbar:hover {
+        width: 16em;
+    }
+
+.navbar-items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navbar-logo {
+    height: 5em;
+    min-height: 5em;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background-color: hsl(var(--background-secondary-dark));
+    padding-left: 1rem;
+    z-index: 10000;
+}
+
+.navbar-item {
+    padding: 0 .5em;
+    width: 100%;
+}
+
+.navbar-item-inner {
+    padding: 1em 0;
+    display: flex;
+    align-items: center;
+    color: hsl(var(--quite-gray));
+    text-decoration: none;
+    transition: all .2s ease-in-out;
+    border-radius: .25em;
+}
+
+    .navbar-item-inner:hover {
+        color: hsl(var(--white));
+        background-color: hsl(var(--background-secondary-light));
+        box-shadow: 0 17px 30px -10px rgba(0,0,0,0.25);
+    }
+
+.navbar-item-inner-icon-wrapper {
+    width: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+    .navbar-item-inner-icon-wrapper ion-icon {
+        font-size: calc(var(--navbar-buttons) - 1rem);
+    }
+
+.link-text {
+    margin-left: 1em;
+    white-space: nowrap;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.35s ease;
+    width: 0;
+}
+
+#navbar:hover .link-text {
+    opacity: 1;
+    width: auto;
+}
+
+/* === CONTENT AREA === */
+body:not(.auth-page) #main-content {
+    padding-left: 5em;
+    transition: padding-left 0.35s ease-in-out;
+}
+
+body:not(.auth-page) #navbar:hover ~ #main-content {
+    padding-left: 16em;
+}
+
+/* === Scrollbars === */
+#navbar::-webkit-scrollbar {
+    width: 8px;
+}
+
+#navbar::-webkit-scrollbar-track {
+    background-color: hsl(var(--background-secondary));
+}
+
+#navbar::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--primary));
+}
+
+/* === Media === */
+@media (max-width: 768px) {
+    body:not(.auth-page) #main-content {
+        padding-left: 5em;
+    }
+
+    #navbar:hover ~ #main-content {
+        padding-left: 5em;
+    }
+}
+
+
+/*https://codepen.io/areal_alien/pen/BaRpxdX*/

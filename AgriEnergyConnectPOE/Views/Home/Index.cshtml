@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri-Energy Connect</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        body {
+            background-color: #ffe3e0;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+        }
+
+        .animated-text {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+            .animated-text.show {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        .cta-button {
+            background-color: #034732;
+            color: #ffe3e0;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+            .cta-button:hover {
+                background-color: #023020;
+            }
+
+        .feature-section img {
+            border-radius: 0.5rem;
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+            width: 100%;
+            max-height: 300px;
+        }
+    </style>
+</head>
+<body class="font-poppins overflow-x-hidden">
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section bg-[#034732] text-white py-20 text-center px-4">
+            <div class="max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 animated-text">Empowering Sustainable Agriculture with Green Energy</h1>
+                <p class="text-lg md:text-xl mb-6 animated-text">Connecting farmers with innovative green energy solutions for a sustainable future in South Africa.</p>
+                <a href="/Identity/Account/Register" class="cta-button animated-text">
+                    <ion-icon name="leaf-outline"></ion-icon>
+                    Sign Up Today
+                </a>
+            </div>
+        </section>
+
+        <!-- Sustainable Farming Section -->
+        <section id="sustainable-farming" class="feature-section bg-[#91785d] text-white py-16">
+            <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/2">
+                    <img src="/images/sustainable-farming.jpg" alt="Sustainable Farming Practices" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <h2 class="text-3xl font-bold animated-text">Sustainable Farming Hub (Coming Soon)</h2>
+                    <p class="animated-text">Discover best practices in sustainable agriculture. Access resources on organic farming, water conservation, and soil health.</p>
+                    <ul class="list-disc list-inside animated-text">
+                        <li>Resource Centre</li>
+                        <li>Interactive Forums</li>
+                        <li>Collaborative Initiatives</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Green Marketplace Section -->
+        <section id="green-marketplace" class="feature-section bg-[#869d7a] text-white py-16">
+            <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row-reverse items-center gap-8">
+                <div class="w-full md:w-1/2">
+                    <img src="/images/green-energy.jpg" alt="Green Energy Marketplace" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <h2 class="text-3xl font-bold animated-text">Green Energy Marketplace (Coming Soon)</h2>
+                    <p class="animated-text">Find tailored green energy solutions for your agricultural needs. Compare products and connect with leading technology providers.</p>
+                    <ul class="list-disc list-inside animated-text">
+                        <li>Solar-powered Irrigation</li>
+                        <li>Farm Wind Turbines</li>
+                        <li>Biogas Energy Solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="feature-section bg-[#483c46] text-white py-16">
+            <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-8">
+                <div class="w-full md:w-1/2">
+                    <img src="/images/education.jpg" alt="Education and Training Resources" />
+                </div>
+                <div class="w-full md:w-1/2 space-y-4">
+                    <h2 class="text-3xl font-bold animated-text">Educational & Training Resources (Coming Soon)</h2>
+                    <p class="animated-text">Enhance your knowledge with online courses, webinars, and workshops on integrating green energy in agriculture.</p>
+                    <ul class="list-disc list-inside animated-text">
+                        <li>Online Courses</li>
+                        <li>Webinars & Workshops</li>
+                        <li>Practical Guides</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="bg-[#ffe3e0] text-center py-16">
+            <div class="max-w-3xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-[#034732] animated-text">Join the Agri-Energy Connect Community (Coming Soon)</h2>
+                <p class="text-lg mb-6 text-[#034732] animated-text">Connect with farmers, experts, and enthusiasts driving sustainable agriculture and green energy adoption in South Africa.</p>
+                <a href="/Identity/Account/Register" class="cta-button animated-text">
+                    <ion-icon name="people-outline"></ion-icon>
+                    Sign Up Today
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                } else {
+                    entry.target.classList.remove('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const animatedElements = document.querySelectorAll('.animated-text');
+        animatedElements.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
+
+
+
