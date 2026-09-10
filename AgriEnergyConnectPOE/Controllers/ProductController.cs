@@ -12,29 +12,31 @@ using Microsoft.EntityFrameworkCore;
 
 namespace AgriEnergyConnectPOE.Controllers
 {
-    // Everyone must be authenticated so either Verified Farmers or Employees can use this page
+    // Ensures that only authenticated users (either Farmers or Employees) can access the controller
     [Authorize]
     public class ProductController : Controller
     {
         private readonly AppDbContext _context;
 
+        // Inject database context into controller
         public ProductController(AppDbContext context)
         {
             _context = context;
         }
 
-        // GET: /Product
+        // Displays a list of products with optional filtering
         public async Task<IActionResult> Index(
             int? farmerId,
             string category,
             DateTime? startDate,
             DateTime? endDate)
         {
+            // Start query including related Farmer entity
             var query = _context.Products
                                 .Include(p => p.Farmer)
                                 .AsQueryable();
 
-            // If Farmer, restrict to their own products limits sabotage for all users
+            // If the current user is a farmer, restrict them to viewing only their own products
             if (User.IsInRole("Farmer"))
             {
                 var me = await GetCurrentFarmerAsync();
@@ -42,13 +44,13 @@ namespace AgriEnergyConnectPOE.Controllers
                 query = query.Where(p => p.FarmerId == me.FarmerId);
             }
 
-            // Apply any filters
+            // Apply optional filters if provided
             if (farmerId.HasValue) query = query.Where(p => p.FarmerId == farmerId.Value);
             if (!string.IsNullOrWhiteSpace(category)) query = query.Where(p => p.Category == category);
             if (startDate.HasValue) query = query.Where(p => p.ProductionDate >= startDate.Value);
             if (endDate.HasValue) query = query.Where(p => p.ProductionDate <= endDate.Value);
 
-            // Employees get a dropdown of all farmers
+            // If the user is an Employee, populate dropdown list of all farmers
             if (User.IsInRole("Employee"))
             {
                 var farmers = await _context.Farmers.ToListAsync();
@@ -56,9 +58,11 @@ namespace AgriEnergyConnectPOE.Controllers
             }
             else
             {
+                // Farmers do not need this dropdown
                 ViewData["Farmers"] = new SelectList(Enumerable.Empty<SelectListItem>(), "Value", "Text");
             }
 
+            // Pass filtering info back to view
             ViewData["Category"] = category;
             ViewData["StartDate"] = startDate?.ToString("yyyy-MM-dd");
             ViewData["EndDate"] = endDate?.ToString("yyyy-MM-dd");
@@ -67,7 +71,7 @@ namespace AgriEnergyConnectPOE.Controllers
         }
 
         // GET: /Product/Create
-        //Only farmers can create products
+        // Only Farmers are allowed to create products
         [Authorize(Roles = "Farmer")]
         public async Task<IActionResult> Create()
         {
@@ -78,9 +82,10 @@ namespace AgriEnergyConnectPOE.Controllers
                 return RedirectToAction(nameof(Index));
             }
 
+            // Pre-fill farmer information
             ViewData["FarmerName"] = me.FullName;
             ViewData["FarmerId"] = me.FarmerId;
-            // Prefill the form’s model
+
             return View(new Product { FarmerId = me.FarmerId, ProductionDate = DateTime.Today });
         }
 
@@ -90,7 +95,7 @@ namespace AgriEnergyConnectPOE.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Name,Category,ProductionDate,FarmerId")] Product product)
         {
-            // Ensure the FarmerId is correct
+            // Validate or auto-assign the correct FarmerId
             if (product.FarmerId <= 0)
             {
                 var me = await GetCurrentFarmerAsync();
@@ -98,6 +103,7 @@ namespace AgriEnergyConnectPOE.Controllers
                 product.FarmerId = me.FarmerId;
             }
 
+            // Handle form validation
             if (!ModelState.IsValid)
             {
                 ViewData["FarmerName"] = (await GetCurrentFarmerAsync())?.FullName;
@@ -115,10 +121,12 @@ namespace AgriEnergyConnectPOE.Controllers
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.Include(p => p.Farmer)
                                                  .FirstOrDefaultAsync(p => p.ProductId == id);
             if (product == null) return NotFound();
 
+            // Ensure farmer can only edit their own product
             if (User.IsInRole("Farmer"))
             {
                 var me = await GetCurrentFarmerAsync();
@@ -127,10 +135,12 @@ namespace AgriEnergyConnectPOE.Controllers
                     TempData["ErrorMessage"] = "You may only edit your own products.";
                     return RedirectToAction(nameof(Index));
                 }
+
                 ViewData["FarmerName"] = me.FullName;
             }
-            else // Employee
+            else
             {
+                // Employee can assign product to any farmer
                 ViewData["Farmers"] = new SelectList(await _context.Farmers.ToListAsync(),
                                                      "FarmerId", "FullName", product.FarmerId);
             }
@@ -146,6 +156,7 @@ namespace AgriEnergyConnectPOE.Controllers
         {
             if (id != product.ProductId) return NotFound();
 
+            // Restrict farmer from editing products not their own
             if (User.IsInRole("Farmer"))
             {
                 var me = await GetCurrentFarmerAsync();
@@ -153,6 +164,7 @@ namespace AgriEnergyConnectPOE.Controllers
                 product.FarmerId = me.FarmerId;
             }
 
+            // Validate input
             if (!ModelState.IsValid)
             {
                 if (User.IsInRole("Employee"))
@@ -171,6 +183,7 @@ namespace AgriEnergyConnectPOE.Controllers
             }
             catch (DbUpdateConcurrencyException)
             {
+                // Handle race condition if someone else edited the product first
                 if (!await _context.Products.AnyAsync(e => e.ProductId == id))
                     return NotFound();
                 TempData["ErrorMessage"] = "Someone else changed it first.";
@@ -180,13 +193,16 @@ namespace AgriEnergyConnectPOE.Controllers
         }
 
         // GET: /Product/Delete/5
+        // Only Employees can delete products
         [Authorize(Roles = "Employee")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
+
             var product = await _context.Products.Include(p => p.Farmer)
                                                  .FirstOrDefaultAsync(p => p.ProductId == id);
             if (product == null) return NotFound();
+
             return View(product);
         }
 
@@ -203,24 +219,28 @@ namespace AgriEnergyConnectPOE.Controllers
                 await _context.SaveChangesAsync();
                 TempData["SuccessMessage"] = "Product removed.";
             }
+
             return RedirectToAction(nameof(Index));
         }
 
-        // Optional test endpoint
+        // Optional method for checking DB connection and record count
         [Authorize(Roles = "Farmer,Employee")]
         public async Task<IActionResult> TestDatabaseConnection()
         {
             bool canConnect = await _context.Database.CanConnectAsync();
             int farmersCount = await _context.Farmers.CountAsync();
             int prodCount = await _context.Products.CountAsync();
+
             TempData["SuccessMessage"] =
                 $"DB: {(canConnect ? "OK" : "FAIL")}, Farmers={farmersCount}, Products={prodCount}";
+
             return RedirectToAction(nameof(Index));
         }
 
+        // Helper method to get the currently logged-in farmer
         private async Task<Farmer> GetCurrentFarmerAsync()
         {
-            // 1) First, check for an explicit “FarmerId” claim
+            // 1) First attempt to retrieve FarmerId from claim
             var claim = User.FindFirst("FarmerId")?.Value;
             if (!string.IsNullOrWhiteSpace(claim)
                 && int.TryParse(claim, out var fid))
@@ -228,19 +248,17 @@ namespace AgriEnergyConnectPOE.Controllers
                 return await _context.Farmers.FindAsync(fid);
             }
 
-            // 2) Fall back to the AppUser.FarmerId property
+            // 2) Fallback to checking AppUser record
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (userId == null)
-                return null;
+            if (userId == null) return null;
 
             var user = await _context.Users.FindAsync(userId);
-            if (user == null || user.FarmerId == null)
-                return null;
+            if (user == null || user.FarmerId == null) return null;
 
-            // at this point FarmerId is non-null
             return await _context.Farmers.FindAsync(user.FarmerId.Value);
         }
 
+        // GET: /Product/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -255,7 +273,6 @@ namespace AgriEnergyConnectPOE.Controllers
 
             return View(product);
         }
-
     }
 }
 
