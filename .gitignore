@@ -8,6 +8,7 @@
 **/packages/
 **/build/
 **/dist/
+!**/wwwroot/lib/*/dist/
 **/target/
 **/TestResults/
 **/coverage/

@@ -107,7 +107,7 @@ dotnet run --project "AgriEnergyConnectPOE/AgriEnergyConnectPOE.csproj" --no-lau
 ### Good to know
 
 - The committed migrations are older than the current model, so `dotnet-ef database update` stops with a "pending changes" message. Run `dotnet-ef migrations add SyncModel` first, then the update.
-- The Bootstrap and jQuery files these pages link to are not stored in this repository, so a fresh clone looks unstyled. The pictures use the standard copies from the .NET template. To get the same look, run `dotnet new mvc -o ../template` and copy its `wwwroot/lib` folder into the project's `wwwroot`.
+- Bootstrap 5.3.3, jQuery and the jQuery validation files are included in `wwwroot/lib`, with their licences, so the pages look right straight after cloning.
 
 <details>
 <summary><b>Technical notes</b></summary>
